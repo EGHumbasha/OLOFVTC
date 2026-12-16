@@ -26,39 +26,8 @@ if (isset($_SESSION['admin_id'])) {
 
 require 'db.php';
 
-// ── Auto-create lockout table ─────────────────────────────────────────────────
-$conn->exec("CREATE TABLE IF NOT EXISTS login_attempts (
-    id           INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
-    ip           VARCHAR(45)  NOT NULL,
-    attempted_at DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    INDEX idx_ip   (ip),
-    INDEX idx_time (attempted_at)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
-
-// ── Lockout settings ──────────────────────────────────────────────────────────
-define('MAX_ATTEMPTS',  5);
-define('LOCKOUT_MINS',  15);
-define('WINDOW_MINS',   15);
-
-$ip = trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? '0.0.0.0')[0]);
-
-function countAttempts(PDO $conn, string $ip): int {
-    $s = $conn->prepare("SELECT COUNT(*) FROM login_attempts WHERE ip=? AND attempted_at >= NOW() - INTERVAL " . WINDOW_MINS . " MINUTE");
-    $s->execute([$ip]);
-    return (int)$s->fetchColumn();
-}
-function recordAttempt(PDO $conn, string $ip): void {
-    $conn->prepare("INSERT INTO login_attempts (ip) VALUES (?)")->execute([$ip]);
-}
-function clearAttempts(PDO $conn, string $ip): void {
-    $conn->prepare("DELETE FROM login_attempts WHERE ip=?")->execute([$ip]);
-}
-function getLockExpiry(PDO $conn, string $ip): ?string {
-    $s = $conn->prepare("SELECT attempted_at FROM login_attempts WHERE ip=? AND attempted_at >= NOW() - INTERVAL " . WINDOW_MINS . " MINUTE ORDER BY attempted_at ASC LIMIT 1 OFFSET " . (MAX_ATTEMPTS - 1));
-    $s->execute([$ip]);
-    $row = $s->fetch();
-    return $row ? date('Y-m-d H:i:s', strtotime($row['attempted_at']) + LOCKOUT_MINS * 60) : null;
-}
+require_once __DIR__ . '/login_guard.php';
+$ip = clientIp();
 
 // Initialise CSRF token for the login form
 if (empty($_SESSION['login_csrf'])) {

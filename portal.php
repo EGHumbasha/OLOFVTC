@@ -20,10 +20,15 @@ if (isset($_SESSION['admin_id'])) {
 }
 
 require_once __DIR__ . '/admin/db.php';
+require_once __DIR__ . '/admin/login_guard.php';
 
 $error = '';
+$ip    = clientIp();
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($left = lockSecondsLeft($conn, $ip)) > 0) {
+    $mins  = (int)ceil($left / 60);
+    $error = "Too many failed login attempts. Try again in {$mins} minute" . ($mins === 1 ? '' : 's') . ".";
+} elseif ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $email = trim($_POST['email']    ?? '');
     $pass  = trim($_POST['password'] ?? '');
@@ -42,13 +47,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             if (!$user['is_active']) {
                 $error = "Your account has been suspended. Please contact the administrator.";
             } else {
-                session_regenerate_id(true);
-                $_SESSION['admin_id'] = $user['id'];
-                $_SESSION['role']     = $user['role'];
-                $_SESSION['email']    = $user['email'];
+                clearAttempts($conn, $ip);
+                startAdminSession($user, $ip);
 
-                if ($user['must_change_password']) {
-                    $_SESSION['force_change'] = true;
+                if (!empty($_SESSION['force_change'])) {
                     header("Location: admin/force_change_password.php");
                     exit;
                 }
@@ -60,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             // ── Non-admin or unrecognised credentials → Coming Soon ──
             // In future: check students table here before redirecting.
+            recordAttempt($conn, $ip);
             header("Location: coming-soon.php");
             exit;
         }

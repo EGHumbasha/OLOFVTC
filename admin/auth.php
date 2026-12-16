@@ -66,9 +66,7 @@ if (isset($_SESSION['last_activity']) &&
 }
 
 // ── IP binding ────────────────────────────────────────────────────────────────
-$currentIp = $_SERVER['HTTP_X_FORWARDED_FOR']
-    ? trim(explode(',', $_SERVER['HTTP_X_FORWARDED_FOR'])[0])
-    : ($_SERVER['REMOTE_ADDR'] ?? '');
+$currentIp = $_SERVER['REMOTE_ADDR'] ?? '';
 
 if (isset($_SESSION['bound_ip']) && $_SESSION['bound_ip'] !== $currentIp) {
     session_unset();
