@@ -216,7 +216,7 @@ body{font-family:"Heebo",sans-serif;color:var(--text);}
                 <h1 class="display-4 fw-bold text-white mb-3 animated slideInDown">Vocational Courses</h1>
                 <p class="text-white mb-4" style="opacity:.85;font-size:1.05rem;max-width:580px;margin:0 auto 24px;">Practical, industry-recognised training that turns your passion into a profession.</p>
                 <nav aria-label="breadcrumb"><ol class="breadcrumb justify-content-center">
-                    <li class="breadcrumb-item"><a class="text-white" href="index.php">Home</a></li>
+                    <li class="breadcrumb-item"><a class="text-white" href="index.html">Home</a></li>
                     <li class="breadcrumb-item text-white active">Courses</li>
                 </ol></nav>
             </div>

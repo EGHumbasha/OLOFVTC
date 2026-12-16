@@ -2,22 +2,18 @@
 /**
  * config.php — Centralised credentials & settings
  * Keep this file outside web root if possible, or deny via .htaccess.
- * NEVER commit to version control.
+ * Secrets go in config.local.php (git-ignored), never in this file.
  */
 
-// ── Database ──────────────────────────────────────────────
-define('DB_HOST', 'localhost');
-define('DB_NAME', 'ourladyo_db');
-define('DB_USER', 'ourladyo_db');
-define('DB_PASS', 'REMOVED_DB_PASSWORD');
-
-// ── SMTP ──────────────────────────────────────────────────
-define('SMTP_HOST',   'smtp.gmail.com');
-define('SMTP_PORT',   465);
-define('SMTP_USER',   'iamgenton@gmail.com');
-define('SMTP_PASS',   'REMOVED_SMTP_PASSWORD');
-define('SMTP_FROM',   'iamgenton@gmail.com');
-define('SMTP_NAME',   'Our Lady of Fatima VTC');
+// ── Secrets ───────────────────────────────────────────────
+// Database and SMTP passwords live in config.local.php, which is NOT in git.
+// Copy config.local.example.php to config.local.php on the server and fill it in.
+if (!is_file(__DIR__ . '/config.local.php')) {
+    error_log('admin/config.local.php is missing');
+    http_response_code(503);
+    die('Service temporarily unavailable. Please try again later.');
+}
+require_once __DIR__ . '/config.local.php';
 
 // ── School details ────────────────────────────────────────
 define('SCHOOL_NAME',        'Our Lady of Fatima Vocational Training Centre');

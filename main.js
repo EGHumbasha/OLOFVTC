@@ -70,9 +70,9 @@
     $(document).ready(function () {
         $('a[href="enroll.html"]').attr('href', 'enroll.php');
         $('a[href="contact.html"]').attr('href', 'contact.php');
-        $('a[href="about.html"]').attr('href', 'about.php');
+        
         $('a[href="courses.html"]').attr('href', 'courses.php');
-        $('a[href="index.html"]').attr('href', 'index.php');
+        
     });
 
     // ── Owl Carousel ──────────────────────────────────────────────────────────

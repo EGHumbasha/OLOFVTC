@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <img src="../img/logo.png" alt="Logo">
         <div class="btn-group">
             <a href="dashboard.php" class="btn btn-secondary">Back to Dashboard</a>
-            <a href="../index.php" class="btn btn-info">Back to Website</a>
+            <a href="../index.html" class="btn btn-info">Back to Website</a>
             <a href="logout.php" class="btn btn-danger">Logout</a>
         </div>
     </div>

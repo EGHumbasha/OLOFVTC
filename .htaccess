@@ -15,7 +15,7 @@ ServerSignature Off
     Order deny,allow
     Deny from all
 </FilesMatch>
-<FilesMatch "^(config\.php|db\.php|send_mail\.php)$">
+<FilesMatch "^(config\.php|config\.local\.php|config\.local\.example\.php|db\.php|send_mail\.php)$">
     Order deny,allow
     Deny from all
 </FilesMatch>
