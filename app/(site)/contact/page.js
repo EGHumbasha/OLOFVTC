@@ -13,7 +13,7 @@ export default async function ContactPage() {
   ].filter(([h]) => h);
   return (
     <>
-      <PageHeader title="Contact Us" crumbs={[{ label: 'Contact' }]} />
+      <PageHeader img="/img/carousel-2.jpg" title="Contact Us" crumbs={[{ label: 'Contact' }]} />
       <div className="container pb-5">
         <div className="row g-5">
           <div className="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">

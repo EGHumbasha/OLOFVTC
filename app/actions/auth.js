@@ -23,7 +23,14 @@ export async function login(_prev, fd) {
   const email = String(fd.get('email') || '').trim().toLowerCase().slice(0, 200);
   const password = String(fd.get('password') || '');
   if (!email || !password) return { error: 'Please enter your email and password.', email };
-  if (!dbConfigured) return { error: 'Login is not available yet: the database is not connected.', email };
+  if (!dbConfigured) {
+    return {
+      error: portal
+        ? 'Online login is not open yet. Please contact the school office.'
+        : 'The website has no database yet, so nobody can sign in. In Vercel: Storage → connect a Neon Postgres database to this project, then Deployments → Redeploy.',
+      email,
+    };
+  }
 
   const ip = await clientIp();
   const left = await lockSecondsLeft(ip);

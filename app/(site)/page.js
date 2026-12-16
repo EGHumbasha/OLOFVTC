@@ -30,17 +30,15 @@ export default async function HomePage() {
     <>
       <HeroCarousel slides={slides} />
 
-      <section className="container-xxl py-5">
+      <section className="pillars" aria-label="Why study with us">
         <div className="container">
-          <div className="row g-4">
+          <div className="row g-0">
             {services.map((sv, k) => (
-              <div className="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay={`${0.1 + k * 0.2}s`} key={k}>
-                <div className="service-item text-center pt-3">
-                  <div className="p-4">
-                    <i className={`fa fa-3x ${sv.icon || 'fa-star'} text-primary mb-4`} />
-                    <h5 className="mb-3">{sv.title}</h5>
-                    <p className="mb-0">{sv.text}</p>
-                  </div>
+              <div className="col-lg-3 col-sm-6" key={k}>
+                <div className="pillar">
+                  <span className="pillar-icon"><i className={`fa ${sv.icon || 'fa-star'}`} /></span>
+                  <h2 className="h6">{sv.title}</h2>
+                  <p>{sv.text}</p>
                 </div>
               </div>
             ))}
@@ -48,71 +46,75 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <section className="container-xxl py-5">
+      <section className="band">
         <div className="container">
-          <div className="row g-5">
-            <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
-              <div className="about-img h-100">
-                <img src={imageUrl(s.about_img, '/img/about.jpg')} alt="Students training at Our Lady of Fatima VTC" />
+          <div className="row g-5 align-items-center">
+            <div className="col-lg-5">
+              <div className="arch-frame">
+                <div className="arch about-arch"><img src={imageUrl(s.about_img, '/img/about.jpg')} alt="Students training at Our Lady of Fatima VTC" /></div>
               </div>
             </div>
-            <div className="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
-              <h6 className="section-title bg-white text-start text-primary pe-3">About Us</h6>
-              <h2 className="mb-4">{s.home_about_title}</h2>
-              <p className="mb-4">{s.home_about_text1}</p>
-              <p className="mb-4">{s.home_about_text2}</p>
-              <div className="row gy-2 gx-4 mb-4">
-                {services.map((sv, k) => (
-                  <div className="col-sm-6" key={k}><p className="mb-0"><i className="fa fa-arrow-right text-primary me-2" />{sv.title}</p></div>
-                ))}
-              </div>
-              <Link className="btn btn-primary py-3 px-5 mt-2" href="/about">Read More</Link>
+            <div className="col-lg-7">
+              <p className="section-title">About Us</p>
+              <h2 className="display-title">{s.home_about_title}</h2>
+              <p className="prose">{s.home_about_text1}</p>
+              <p className="prose">{s.home_about_text2}</p>
+              <ul className="ticks">
+                {services.map((sv, k) => <li key={k}>{sv.title}</li>)}
+              </ul>
+              <Link className="btn btn-primary btn-lg" href="/about">Read More</Link>
             </div>
           </div>
         </div>
       </section>
 
-      <section className="py-5" style={{ background: 'var(--light-bg)' }}>
-        <div className="container py-3">
-          <div className="text-center mb-5">
-            <h6 className="section-title bg-transparent text-center text-primary px-3">Courses</h6>
-            <h2 className="mb-2">Our Vocational Courses</h2>
-            <p className="text-muted mb-0">Hands-on training with experienced instructors and a recognised certificate.</p>
+      <section className="band band-sky">
+        <div className="container">
+          <div className="band-head">
+            <div>
+              <p className="section-title">Courses</p>
+              <h2 className="display-title">Our Vocational Courses</h2>
+              <p className="prose mb-0">Hands-on training with experienced instructors and a recognised certificate.</p>
+            </div>
+            <Link href="/courses" className="btn btn-outline-primary">View All Courses</Link>
           </div>
           <div className="row g-4">
             {courses.map((c) => (
-              <div className="col-lg-3 col-md-4 col-sm-6 wow fadeInUp" key={c.slug}>
-                <div className="course-mini">
-                  <img src={c.img} alt="" loading="lazy" />
-                  <div className="body">
-                    <h5>{c.title}</h5>
-                    <p>{c.desc}</p>
-                    <Link href={`/courses#${c.anchor}`} className="btn btn-sm btn-outline-primary align-self-start">Learn more</Link>
-                  </div>
-                </div>
+              <div className="col-xl-3 col-lg-4 col-sm-6" key={c.slug}>
+                <Link href={`/courses#${c.anchor}`} className="course-tile">
+                  <span className="course-tile-img" style={c.img ? undefined : { background: c.color }}>{c.img ? <img src={c.img} alt="" loading="lazy" /> : <i className={`fas ${c.icon} no-photo`} aria-hidden="true" />}</span>
+                  <span className="course-tile-body">
+                    <span className="course-tile-icon" style={{ background: c.color }}><i className={`fas ${c.icon}`} /></span>
+                    <span className="h5 d-block">{c.title}</span>
+                    <span className="course-tile-desc">{c.desc}</span>
+                    <span className="course-tile-more">Learn more</span>
+                  </span>
+                </Link>
               </div>
             ))}
           </div>
-          <div className="text-center mt-5">
-            <Link href="/courses" className="btn btn-primary py-3 px-5 me-2 mb-2">View All Courses</Link>
-            <Link href="/enroll" className="btn btn-accent py-3 px-5 mb-2">Enroll Now</Link>
+          <div className="enroll-strip">
+            <p className="mb-0">Ready to start? Applications are open.</p>
+            <Link href="/enroll" className="btn btn-accent btn-lg">Enroll Now</Link>
           </div>
         </div>
       </section>
 
       {news.length > 0 && (
-        <section className="container py-5 latest-news">
-          <div className="text-center mb-5">
-            <h6 className="section-title bg-white text-center text-primary px-3">Latest</h6>
-            <h2>News &amp; Updates</h2>
-          </div>
-          <div className="row g-4">
-            {news.map((ev) => (
-              <div className="col-md-4" key={ev.id}><EventCard ev={ev} /></div>
-            ))}
-          </div>
-          <div className="text-center mt-4">
-            <Link href="/news" className="btn btn-outline-primary px-4">All News &amp; Updates</Link>
+        <section className="band latest-news">
+          <div className="container">
+            <div className="band-head">
+              <div>
+                <p className="section-title">Latest</p>
+                <h2 className="display-title">News &amp; Updates</h2>
+              </div>
+              <Link href="/news" className="btn btn-outline-primary">All News &amp; Updates</Link>
+            </div>
+            <div className="row g-4">
+              {news.map((ev) => (
+                <div className="col-md-4" key={ev.id}><EventCard ev={ev} /></div>
+              ))}
+            </div>
           </div>
         </section>
       )}

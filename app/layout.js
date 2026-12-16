@@ -10,6 +10,7 @@ import '@fontsource/nunito/800.css';
 import 'animate.css/animate.min.css';
 import '@/styles/template.css';
 import '@/styles/site.css';
+import '@/styles/refresh.css';
 import BootstrapClient from '@/components/BootstrapClient';
 
 const siteUrl = process.env.SITE_URL || 'https://ourladyoffatimavtc.co.zw';

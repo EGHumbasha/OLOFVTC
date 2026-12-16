@@ -12,7 +12,7 @@ export default async function SiteLayout({ children }) {
   const s = await getSettings();
   const courses = coursesWithSettings(s);
   const gallery = await getGallery();
-  const photos = gallery.length ? gallery.map((g) => g.url) : courses.map((c) => c.img);
+  const photos = gallery.length ? gallery.map((g) => g.url) : courses.map((c) => c.img).filter(Boolean);
   return (
     <>
       <a href="#main" className="skip-link">Skip to content</a>

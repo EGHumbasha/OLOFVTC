@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import PageHeader from '@/components/PageHeader';
 import CourseGrid from '@/components/CourseGrid';
 import { getSettings } from '@/lib/settings';
 import { coursesWithSettings } from '@/lib/courses';
@@ -19,23 +20,7 @@ export default async function CoursesPage() {
   const courses = coursesWithSettings(await getSettings());
   return (
     <>
-      <div className="courses-header">
-        <div className="container">
-          <div className="row justify-content-center">
-            <div className="col-lg-9 text-center">
-              <p className="text-white text-uppercase fw-bold mb-2" style={{ letterSpacing: 3, fontSize: '.82rem', opacity: 0.8 }}>What We Offer</p>
-              <h1 className="display-4 fw-bold text-white mb-3 animated slideInDown">Vocational Courses</h1>
-              <p className="text-white mb-4 mx-auto" style={{ opacity: 0.85, fontSize: '1.05rem', maxWidth: 580 }}>Practical, industry-recognised training that turns your passion into a profession.</p>
-              <nav aria-label="breadcrumb">
-                <ol className="breadcrumb justify-content-center">
-                  <li className="breadcrumb-item"><Link className="text-white" href="/">Home</Link></li>
-                  <li className="breadcrumb-item text-white active" aria-current="page">Courses</li>
-                </ol>
-              </nav>
-            </div>
-          </div>
-        </div>
-      </div>
+      <PageHeader img="/img/cat-3.jpg" title="Vocational Courses" crumbs={[{ label: 'Courses' }]} intro="Practical, industry-recognised training that turns your passion into a profession." />
 
       <div className="stats-bar">
         <div className="container">

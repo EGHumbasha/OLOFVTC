@@ -1,27 +1,31 @@
 import Link from 'next/link';
 
-export default function PageHeader({ title, crumbs = [] }) {
+export default function PageHeader({ title, crumbs = [], img = '/img/carousel-1.jpg', intro }) {
   return (
-    <div className="container-fluid bg-primary py-5 mb-5 page-header">
-      <div className="container py-5">
-        <div className="row justify-content-center">
-          <div className="col-lg-10 text-center">
-            <h1 className="display-3 text-white animated slideInDown">{title}</h1>
+    <header className="page-head">
+      <div className="container">
+        <div className="row align-items-end">
+          <div className="col-lg-8 page-head-text">
             <nav aria-label="breadcrumb">
-              <ol className="breadcrumb justify-content-center">
-                <li className="breadcrumb-item"><Link className="text-white" href="/">Home</Link></li>
+              <ol className="breadcrumb">
+                <li className="breadcrumb-item"><Link href="/">Home</Link></li>
                 {crumbs.map((c, i) =>
                   c.href ? (
-                    <li className="breadcrumb-item" key={i}><Link className="text-white" href={c.href}>{c.label}</Link></li>
+                    <li className="breadcrumb-item" key={i}><Link href={c.href}>{c.label}</Link></li>
                   ) : (
-                    <li className="breadcrumb-item text-white active" aria-current="page" key={i}>{c.label}</li>
+                    <li className="breadcrumb-item active" aria-current="page" key={i}>{c.label}</li>
                   )
                 )}
               </ol>
             </nav>
+            <h1>{title}</h1>
+            {intro && <p className="page-head-intro">{intro}</p>}
+          </div>
+          <div className="col-lg-4 d-none d-lg-block">
+            <div className="page-head-arch arch"><img src={img} alt="" /></div>
           </div>
         </div>
       </div>
-    </div>
+    </header>
   );
 }

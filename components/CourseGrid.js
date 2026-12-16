@@ -36,7 +36,7 @@ export default function CourseGrid({ courses }) {
               <div className="img-wrap">
                 <div className="color-bar" style={{ background: c.color }} />
                 <div className="img-clip">
-                  <img src={c.img} alt={c.title} loading="lazy" />
+                  {c.img ? <img src={c.img} alt={c.title} loading="lazy" /> : <div className="no-photo-fill" style={{ background: c.color }}><i className={`fas ${c.icon}`} aria-hidden="true" /></div>}
                   <div className="img-overlay">
                     <Link href={`/gallery?cat=${c.slug}`} className="overlay-btn"><i className="bi bi-images me-2" />View Gallery</Link>
                   </div>

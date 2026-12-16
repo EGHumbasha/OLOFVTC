@@ -32,17 +32,18 @@ export default async function AboutPage() {
   const principalImg = imageUrl(s.principal_img);
   return (
     <>
-      <PageHeader title="About Us" crumbs={[{ label: 'About Us' }]} />
+      <PageHeader img="/img/cat-4.jpg" title="About Us" crumbs={[{ label: 'About Us' }]} />
 
       <section className="container-xxl py-5">
         <div className="container wow fadeInUp" data-wow-delay="0.1s">
           <div className="row g-5 align-items-center">
-            <div className="col-lg-6">
-              <img className="img-fluid rounded shadow-lg" src={imageUrl(s.about_img, '/img/about.jpg')} alt="Our Lady of Fatima Vocational Training Centre" />
+            <div className="col-lg-5">
+              <div className="arch-frame">
+                <div className="arch about-arch"><img src={imageUrl(s.about_img, '/img/about.jpg')} alt="Our Lady of Fatima Vocational Training Centre" /></div>
+              </div>
             </div>
-            <div className="col-lg-6">
-              <div className="divider" />
-              <h6 className="section-title bg-white text-start text-primary pe-3">{s.about_subtitle}</h6>
+            <div className="col-lg-7">
+              <p className="section-title">{s.about_subtitle}</p>
               <h2 className="mb-4">{s.about_title}</h2>
               <p className="mb-3">{s.about_text1}</p>
               <p className="mb-3">{s.about_text2}</p>

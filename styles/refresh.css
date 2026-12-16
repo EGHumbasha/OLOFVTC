@@ -1,0 +1,230 @@
+/* =====================================================================
+   2026 refresh. Same colours (blue #005f99, orange #ff8c00) and fonts;
+   a calmer layout with one signature: the arch from the school logo,
+   used to frame the main photographs.
+   Loaded after site.css, so these rules win.
+   ===================================================================== */
+:root {
+  --navy: #0b3a5b;
+  --sky: #eef6fb;
+  --ink: #1c2b36;
+  --soft-ink: #4a5a67;
+  --line: #d6e5ef;
+  --primary: #005f99;
+  --accent: #ff8c00;
+  --accent-ink: #b35f00; /* orange that is readable as text on white */
+  --radius: 14px;
+}
+
+body { color: var(--ink); font-size: 1.02rem; line-height: 1.7; background: #fff; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4, .h5, .h6 { color: var(--navy); letter-spacing: -.01em; }
+p { color: inherit; }
+a { text-underline-offset: 3px; }
+::selection { background: #ffe3bf; }
+
+:focus-visible { outline: 3px solid var(--accent) !important; outline-offset: 2px; box-shadow: none !important; }
+
+/* One orchestrated moment (the hero); everything else is still. */
+.wow, .wow.wow-pending { opacity: 1 !important; visibility: visible !important; }
+.wow.animated, .animated.slideInDown, .animated.slideInLeft, .animated.slideInRight { animation: none !important; }
+
+/* Buttons: pill shaped, like the Enroll button the site already had. */
+.btn { border-radius: 999px; font-weight: 700; padding: .6rem 1.4rem; }
+.btn-lg { padding: .8rem 1.9rem; font-size: 1.02rem; }
+.btn-sm { padding: .35rem .95rem; }
+.btn-accent { color: #1c1200; }
+.btn-accent:hover, .btn-accent:focus { color: #1c1200; background: #ffa033; border-color: #ffa033; }
+.btn-outline-primary { border-width: 2px; }
+
+/* ---------- Navbar ---------- */
+.glass-nav { background: rgba(255, 255, 255, .96); border-bottom: 1px solid var(--line); padding-top: .65rem !important; padding-bottom: .65rem !important; }
+.glass-nav.shrink { box-shadow: 0 6px 24px rgba(11, 58, 91, .08); }
+#logo { height: 70px; }
+.glass-nav.shrink #logo { height: 56px; }
+.navbar-nav .nav-link { color: var(--ink) !important; font-weight: 600; font-family: 'Nunito', sans-serif; font-size: 1rem; margin: 0 6px; padding: .5rem .35rem !important; }
+.navbar-nav .nav-link:hover { color: var(--primary) !important; }
+.navbar-nav .nav-link.active { color: var(--primary) !important; }
+.navbar-nav .nav-link::after { bottom: 0; height: 3px; }
+.btn-enroll { color: #1c1200 !important; padding: .55rem 1.4rem; }
+.btn-enroll:hover { background: #ffa033; transform: none; }
+.navbar .dropdown-menu { border: 1px solid var(--line) !important; border-radius: 12px; box-shadow: 0 16px 40px rgba(11, 58, 91, .12) !important; padding: .5rem; }
+.navbar .dropdown-item { border-radius: 8px; padding: .45rem .8rem; }
+.navbar .dropdown-item:hover { background: var(--sky); color: var(--primary); }
+@media (max-width: 991px) {
+  #logo { height: 56px; }
+  .navbar-nav { background: #fff; padding: .5rem 0; border-radius: 0; }
+  .navbar-nav .nav-link { padding: .7rem .25rem !important; border-bottom: 1px solid var(--line); }
+  .navbar-nav .nav-link::after { display: none; }
+}
+
+/* ---------- The arch ---------- */
+/* A rounded-top frame, like the window Our Lady stands in on the logo. */
+.arch { position: relative; overflow: hidden; border-radius: 999px 999px var(--radius) var(--radius); background: var(--sky); }
+.arch img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.arch-frame { position: relative; max-width: 470px; margin: 0 auto; }
+.arch-frame::before { /* thin orange outline, offset, like a window frame */
+  content: ""; position: absolute; inset: -14px 14px 14px -14px;
+  border: 2px solid var(--accent); border-radius: 999px 999px var(--radius) var(--radius); pointer-events: none;
+}
+.arch-frame .arch { aspect-ratio: 4 / 5; }
+
+/* ---------- Section labels and headings ---------- */
+.section-title {
+  display: inline-flex !important; align-items: center; gap: .65rem;
+  position: static; text-transform: none !important; letter-spacing: 0;
+  background: none !important; padding: 0 !important; margin: 0 0 .6rem;
+  font-family: 'Heebo', sans-serif; font-weight: 700; font-size: .98rem; color: var(--primary) !important;
+}
+.section-title::before { content: ""; position: static; width: 28px; height: 3px; border-radius: 2px; background: var(--accent) !important; z-index: auto; }
+.section-title::after { display: none; }
+.display-title { font-size: clamp(1.7rem, 3.2vw, 2.4rem); line-height: 1.2; margin-bottom: 1rem; max-width: 22ch; }
+.prose { color: var(--soft-ink); max-width: 62ch; }
+.section-header { text-align: left; margin-bottom: 2.5rem; }
+.section-header .sub { text-transform: none; letter-spacing: 0; font-size: .98rem; color: var(--primary); display: flex; align-items: center; gap: .65rem; }
+.section-header .sub::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); }
+.section-header h2 { color: var(--navy); font-size: clamp(1.7rem, 3.2vw, 2.4rem); }
+.section-header .lead { margin: 0; max-width: 62ch; color: var(--soft-ink); font-size: 1.02rem; }
+.course-count-badge { background: var(--sky); color: var(--primary); border: 1px solid var(--line); }
+
+/* Bands: alternate white and pale sky. */
+.band { padding: clamp(3.5rem, 7vw, 6rem) 0; }
+.band-sky { background: var(--sky); }
+.band-head { display: flex; flex-wrap: wrap; gap: 1rem 2rem; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; }
+.band-head .display-title { margin-bottom: .4rem; }
+
+/* ---------- Home: hero ---------- */
+.hero2 { background: var(--sky); padding: clamp(2.5rem, 6vw, 5rem) 0 clamp(3rem, 6vw, 5rem); overflow: hidden; }
+.hero2 .kicker { display: inline-flex; align-items: center; gap: .65rem; font-weight: 700; color: var(--primary); margin-bottom: 1rem; }
+.hero2 .kicker::before { content: ""; width: 28px; height: 3px; border-radius: 2px; background: var(--accent); }
+.hero2 h1 { font-size: clamp(2.3rem, 5.2vw, 4rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 800; margin-bottom: 1.25rem; max-width: 14ch; }
+.hero2 .lede { font-size: 1.15rem; color: var(--soft-ink); max-width: 46ch; margin-bottom: 2rem; }
+.hero2-text { animation: heroText .7s ease both; }
+.hero2-arch { max-width: 500px; }
+.hero2-arch .arch { aspect-ratio: 5 / 6; box-shadow: 0 30px 60px -28px rgba(11, 58, 91, .45); }
+.hero2-arch .arch img { opacity: 0; transition: opacity 1s ease; }
+.hero2-arch .arch img.active { opacity: 1; }
+.hero2-arch { animation: archRise 1s cubic-bezier(.2, .7, .2, 1) both; }
+.hero2-controls { display: flex; align-items: center; gap: 1rem; margin-top: 2.5rem; }
+.hero2-controls > button { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--line); background: #fff; color: var(--navy); display: inline-flex; align-items: center; justify-content: center; }
+.hero2-controls > button:hover { border-color: var(--primary); color: var(--primary); }
+.hero2-controls .dots { display: flex; gap: 8px; }
+.hero2-controls .dots button { width: 28px; height: 4px; padding: 0; border: 0; border-radius: 2px; background: var(--line); }
+.hero2-controls .dots button.active { background: var(--accent); }
+@keyframes heroText { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes archRise { from { clip-path: inset(100% 0 0 0 round 999px 999px 14px 14px); } to { clip-path: inset(0 0 0 0 round 0); } }
+@media (max-width: 991px) {
+  .hero2-arch { max-width: 340px; }
+  .hero2-arch .arch { aspect-ratio: 1 / 1; }
+  .hero2 h1 { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero2-text, .hero2-arch { animation: none; }
+  .hero2-arch .arch img { transition: none; }
+}
+
+/* Home: four promises, in a ruled row rather than boxes */
+.pillars { padding: clamp(2.5rem, 5vw, 3.5rem) 0 0; }
+.pillar { padding: 1.75rem 1.5rem; height: 100%; border-top: 3px solid var(--line); }
+.pillars .col-lg-3:first-child .pillar { border-top-color: var(--accent); }
+.pillar-icon { display: inline-flex; width: 48px; height: 48px; border-radius: 50%; align-items: center; justify-content: center; background: var(--sky); color: var(--primary); font-size: 1.25rem; margin-bottom: 1rem; }
+.pillar h2 { font-size: 1.12rem; margin-bottom: .5rem; }
+.pillar p { color: var(--soft-ink); font-size: .95rem; margin: 0; }
+
+.ticks { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: .5rem 1.5rem; }
+.ticks li { display: flex; gap: .6rem; align-items: baseline; font-weight: 600; }
+.ticks li::before { content: "\2713"; color: var(--accent-ink); font-weight: 800; }
+
+/* Home: course tiles */
+.course-tile { display: flex; flex-direction: column; height: 100%; background: #fff; border-radius: var(--radius); overflow: hidden; text-decoration: none; color: var(--ink); border: 1px solid var(--line); transition: border-color .2s; }
+.course-tile:hover { border-color: var(--primary); color: var(--ink); }
+.course-tile-img { display: block; aspect-ratio: 4 / 3; overflow: hidden; }
+.course-tile-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.course-tile-body { position: relative; display: flex; flex-direction: column; flex: 1; padding: 1.9rem 1.25rem 1.25rem; }
+.course-tile-icon { position: absolute; top: -22px; left: 1.25rem; width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; border: 3px solid #fff; font-size: 1rem; }
+.course-tile .h5 { font-size: 1.08rem; margin-bottom: .4rem; }
+.course-tile-desc { display: block; flex: 1; color: var(--soft-ink); font-size: .92rem; line-height: 1.6; }
+.course-tile-more { display: block; margin-top: 1rem; font-weight: 700; color: var(--primary); font-size: .92rem; }
+.course-tile:hover .course-tile-more { text-decoration: underline; }
+.enroll-strip { margin-top: 3rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: var(--navy); color: #fff; border-radius: var(--radius); padding: 1.5rem 2rem; }
+.enroll-strip p { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 1.35rem; color: #fff; }
+
+/* ---------- Inner page header ---------- */
+.page-head { background: var(--navy); color: #fff; padding: clamp(2.5rem, 6vw, 4rem) 0 0; margin-bottom: clamp(2.5rem, 5vw, 4rem); overflow: hidden; }
+.page-head-text { padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
+.page-head h1 { color: #fff; font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; letter-spacing: -.02em; margin: 0; }
+.page-head-intro { color: rgba(255, 255, 255, .82); font-size: 1.1rem; max-width: 52ch; margin: 1rem 0 0; }
+.page-head .breadcrumb { margin-bottom: 1rem; font-size: .92rem; }
+.page-head .breadcrumb a { color: rgba(255, 255, 255, .8); text-decoration: none; }
+.page-head .breadcrumb a:hover { color: #fff; text-decoration: underline; }
+.page-head .breadcrumb-item.active { color: var(--accent); }
+.page-head .breadcrumb-item + .breadcrumb-item::before { color: rgba(255, 255, 255, .45); }
+.page-head-arch { height: 230px; max-width: 260px; margin-left: auto; border-radius: 999px 999px 0 0; border: 3px solid var(--accent); border-bottom: 0; }
+
+/* ---------- Cards across pages: flat, bordered, no lifting ---------- */
+.course-card, .event-card, .info-card, .why-card, .testimonial, .enroll-card, .event-article, .team-item {
+  box-shadow: none !important; border: 1px solid var(--line); border-radius: var(--radius);
+}
+.course-card:hover, .event-card:hover, .why-card:hover, .team-item:hover { transform: none; box-shadow: none; border-color: #a9c9de; }
+.course-card:hover .img-wrap img, .team-item:hover .overflow-hidden img { transform: none; }
+.event-card { height: 100%; margin-bottom: 0; }
+.event-card img { aspect-ratio: 16 / 10; height: auto; }
+.event-card .event-title { color: var(--navy); font-size: 1.15rem; }
+.event-date { font-size: .92rem; }
+.info-card { text-align: left !important; }
+.info-card .fa { font-size: 1.6rem !important; color: var(--accent-ink) !important; }
+.testimonial { border-top: 3px solid var(--accent); }
+.why-card { text-align: left; }
+.why-icon { margin: 0 0 1rem; border-radius: 50%; width: 52px; height: 52px; font-size: 1.2rem; }
+.f-btn { border-width: 1px; border-color: var(--line); font-weight: 600; }
+.filter-wrap { justify-content: flex-start; }
+.btn-enroll-card { border-radius: 999px; }
+.btn-gallery-card { border-radius: 999px; background: var(--sky); }
+.stats-bar { background: #fff; border-bottom: 1px solid var(--line); padding: 1.75rem 0; margin-top: calc(-1 * clamp(2.5rem, 5vw, 4rem)); margin-bottom: 0; }
+.stat-item { color: var(--navy); }
+.stat-item .num { color: var(--primary); }
+.stat-item .lbl { text-transform: none; letter-spacing: 0; font-size: .9rem; opacity: 1; color: var(--soft-ink); }
+.cta-banner { background: var(--navy); text-align: left; padding: clamp(2rem, 5vw, 3.5rem); }
+.cta-banner::before, .cta-banner::after { display: none; }
+.cta-banner p { margin-left: 0; }
+.cta-banner .justify-content-center { justify-content: flex-start !important; }
+.btn-cta-white { background: var(--accent); color: #1c1200; }
+.btn-cta-white:hover { background: #ffa033; color: #1c1200; }
+.impact-section { background: var(--navy); }
+.principal-photo, .leadership-card img, .leadership-card .avatar { border-radius: 999px 999px 12px 12px; height: 170px; width: 140px; border: 0; }
+.service-item { background: var(--sky); }
+.service-item:hover { background: var(--sky); }
+.service-item:hover * { color: inherit !important; }
+.accordion-item { border-color: var(--line); }
+.accordion-button { font-weight: 600; color: var(--navy); }
+.contact-card { background: var(--navy); border-radius: var(--radius); }
+.gallery-item { border-radius: 10px; }
+.filter-btns { justify-content: flex-start; }
+
+/* Centered page intros (news, gallery, enroll) read left-aligned now. */
+.container > .text-center.mb-5, .container > .text-center.mb-4 { text-align: left !important; }
+.container > .text-center.mb-5 p, .container > .text-center.mb-4 p { margin-left: 0; }
+
+/* ---------- Footer ---------- */
+.footer { background: var(--navy) !important; margin-top: 0 !important; }
+.footer h4 { font-size: 1.05rem; display: flex; align-items: center; gap: .6rem; }
+.footer h4::before { content: ""; width: 20px; height: 3px; border-radius: 2px; background: var(--accent); }
+.footer p, .footer a { color: rgba(255, 255, 255, .82) !important; }
+.footer a:hover { color: #fff !important; }
+.footer .btn.btn-link { padding: .2rem 0; font-weight: 400; }
+.footer .btn.btn-link::before { display: none; }
+.footer .btn.btn-link:hover { letter-spacing: 0; text-decoration: underline; }
+.footer .gallery-thumb { border-radius: 8px; padding: 0 !important; background: transparent !important; }
+.footer .btn-outline-light { border-width: 1px; }
+.footer .copyright { border-top-color: rgba(255, 255, 255, .14); }
+.footer .copyright a.text-primary { color: #fff !important; border-bottom-color: var(--accent) !important; }
+.newsletter-box input { border-radius: 999px; padding-left: 1.1rem; padding-right: 100px; font-size: .95rem; }
+.newsletter-box button { border-radius: 999px; margin: 4px; padding: 0 16px; background: var(--accent); color: #1c1200; font-weight: 700; }
+.back-to-top { border-radius: 50%; }
+
+/* Courses without a photo yet: their colour and icon instead. */
+.course-tile-img { display: flex; align-items: center; justify-content: center; }
+.course-tile-img .no-photo { color: rgba(255, 255, 255, .9); font-size: 3.2rem; }
+.no-photo-fill { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: rgba(255, 255, 255, .9); font-size: 3.6rem; }
+
+/* Bootstrap's widest gutters are wider than a phone's side padding. */
+@media (max-width: 575.98px) { .g-5, .gx-5 { --bs-gutter-x: 1.5rem; } }

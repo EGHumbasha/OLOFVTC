@@ -10,13 +10,13 @@ export default async function EnrollPage({ searchParams }) {
   const courses = coursesWithSettings(await getSettings()).map((c) => c.title);
   return (
     <>
-      <PageHeader title="Enroll With Us" crumbs={[{ label: 'Enroll' }]} />
+      <PageHeader img="/img/cat-1.jpg" title="Enroll With Us" crumbs={[{ label: 'Enroll' }]} />
       <div className="container pb-5">
         <div className="row justify-content-center">
           <div className="col-lg-8">
             <div className="enroll-card">
               <div className="text-center mb-4">
-                <h6 className="section-title bg-white text-center text-primary px-3 text-uppercase">Join Us</h6>
+                <p className="section-title bg-white text-center text-primary px-3">Join Us</p>
                 <h2 className="mb-2">Start Your Enrollment</h2>
                 <p className="text-muted">Fill in the form and our admissions team will contact you within 2–3 business days.</p>
               </div>

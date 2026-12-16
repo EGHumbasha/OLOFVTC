@@ -20,7 +20,7 @@ export default async function FaqPage() {
       <PageHeader title="FAQs & Help" crumbs={[{ label: 'FAQs' }]} />
       <div className="container pb-5" style={{ maxWidth: 800 }}>
         <div className="text-center mb-5">
-          <h6 className="text-primary text-uppercase">Help Centre</h6>
+          <h6 className="text-primary">Help Centre</h6>
           <h2>Frequently Asked Questions</h2>
         </div>
         <div className="accordion" id="faqAccordion">

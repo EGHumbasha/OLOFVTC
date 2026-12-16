@@ -20,10 +20,10 @@ export default async function NewsPage() {
   const { upcoming, past } = await getEvents();
   return (
     <>
-      <PageHeader title="News & Events" crumbs={[{ label: 'News & Events' }]} />
+      <PageHeader img="/img/event-1.jpg" title="News & Events" crumbs={[{ label: 'News & Events' }]} />
       <section className="container pb-5">
         <div className="text-center mb-5">
-          <h6 className="section-title bg-white text-center text-primary px-3 text-uppercase">Stay Updated</h6>
+          <p className="section-title bg-white text-center text-primary px-3">Stay Updated</p>
           <h2>News &amp; Events</h2>
           <p className="text-muted">Browse upcoming and past events at Our Lady of Fatima VTC</p>
         </div>

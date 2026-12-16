@@ -19,10 +19,10 @@ export default async function GalleryPage({ searchParams }) {
     .map((c) => ({ ...c, label: titles[c.slug] || c.label }));
   return (
     <>
-      <PageHeader title="Photo Gallery" crumbs={[{ label: 'Gallery' }]} />
+      <PageHeader img="/img/cat-2.jpg" title="Photo Gallery" crumbs={[{ label: 'Gallery' }]} />
       <section className="container pb-5">
         <div className="text-center mb-5">
-          <h6 className="section-title bg-white text-center text-primary px-3 text-uppercase">Our Work</h6>
+          <p className="section-title bg-white text-center text-primary px-3">Our Work</p>
           <h2>Photo Gallery</h2>
         </div>
         {images.length ? (
