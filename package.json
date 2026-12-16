@@ -1,0 +1,30 @@
+{
+  "name": "olofvtc",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Our Lady of Fatima Vocational Training Centre website",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@fontsource/heebo": "^5.3.1",
+    "@fontsource/nunito": "^5.3.1",
+    "@fortawesome/fontawesome-free": "^5.15.4",
+    "@vercel/blob": "^2.9.0",
+    "animate.css": "^3.7.2",
+    "bcryptjs": "^3.0.3",
+    "bootstrap": "^5.3.9",
+    "bootstrap-icons": "^1.13.2",
+    "next": "^16.5.2",
+    "nodemailer": "^10.6.7",
+    "pg": "^8.23.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  }
+}
