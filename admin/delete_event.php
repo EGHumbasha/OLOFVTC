@@ -4,11 +4,12 @@ require 'auth.php';
 
 require "db.php"; // PDO connection
 
-if (!isset($_GET['id']) || empty($_GET['id'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['id'])) {
+    http_response_code(405);
     die("No event specified.");
 }
 
-$id = intval($_GET['id']); // sanitize
+$id = intval($_POST['id']); // sanitize
 
 // Optional: get image path to delete image from server
 $stmt = $conn->prepare("SELECT image FROM events WHERE id = ?");

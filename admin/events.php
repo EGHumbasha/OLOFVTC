@@ -122,6 +122,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
             <?php endif; ?>
 
             <form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrfToken) ?>">
                 <div class="row g-3">
                     <div class="col-md-8">
                         <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>

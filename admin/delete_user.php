@@ -4,8 +4,8 @@ require 'db.php';
 require 'auth.php';
 if (($_SESSION['role']??'')!=='superadmin'){header('Location: dashboard.php');exit;}
 
-if(isset($_GET['id'])){
-    $id = $_GET['id'];
+if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['id'])){
+    $id = (int)$_POST['id'];
 
     // Prevent deleting yourself
     if($id == $_SESSION['admin_id']){

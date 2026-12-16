@@ -255,6 +255,7 @@ label.form-label{font-weight:600;font-size:.87rem;color:#444;margin-bottom:4px;}
 </div>
 
 <form method="POST" enctype="multipart/form-data">
+<input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrfToken) ?>">
 <input type="hidden" name="section" value="<?=e($section)?>">
 
 <?php if($section==='homepage'):?>

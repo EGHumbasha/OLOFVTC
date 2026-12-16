@@ -119,3 +119,8 @@ function verifyCsrf(): void {
         die('Invalid CSRF token. Go back and try again.');
     }
 }
+
+// Every POST to a page that includes auth.php must carry the token.
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
+    verifyCsrf();
+}

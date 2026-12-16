@@ -161,7 +161,7 @@ function e($v){ return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
                             <div class="d-flex gap-1">
                                 <a href="view_event.php?id=<?=$ev['id']?>" class="btn btn-sm btn-outline-secondary" title="View"><i class="bi bi-eye"></i></a>
                                 <a href="edit_event.php?id=<?=$ev['id']?>" class="btn btn-sm btn-outline-warning" title="Edit"><i class="bi bi-pencil"></i></a>
-                                <a href="delete_event.php?id=<?=$ev['id']?>" class="btn btn-sm btn-outline-danger" title="Delete" onclick="return confirm('Delete this event?')"><i class="bi bi-trash"></i></a>
+                                <form method="POST" action="delete_event.php" class="d-inline" onsubmit="return confirm('Delete this event?')"><input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrfToken) ?>"><input type="hidden" name="id" value="<?=(int)$ev['id']?>"><button type="submit" class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button></form>
                             </div>
                         </div>
                         <?php endforeach; ?>

@@ -11,8 +11,12 @@ $message = "";
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
-    $email = $_POST['email'];
-    $role = $_POST['role'];
+    $email = strtolower(trim($_POST['email'] ?? ''));
+    $role  = $_POST['role'] ?? '';
+    if (!filter_var($email, FILTER_VALIDATE_EMAIL) || !in_array($role, ['admin', 'superadmin'], true)) {
+        http_response_code(400);
+        die('Invalid email or role.');
+    }
 
     // Auto-generate secure password
     $temp_pass = bin2hex(random_bytes(4));  // 8 characters
@@ -29,7 +33,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         "Your Admin Login Credentials",
         "<p>Hello,</p>
          <p>You have been added as an admin user.</p>
-         <p><strong>Email:</strong> $email<br>
+         <p><strong>Email:</strong> " . htmlspecialchars($email) . "<br>
          <strong>Temporary Password:</strong> $temp_pass</p>
          <p>Login here: <a href='https://fatima.co.zw/admin/login.php'>Admin Login</a></p>
          <p>You will be asked to create a new password on first login.</p>"

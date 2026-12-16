@@ -4,9 +4,9 @@ require 'db.php';
 require 'auth.php';
 if (($_SESSION['role']??'')!=='superadmin'){header('Location: dashboard.php');exit;}
 
-if(isset($_GET['id'], $_GET['action'])){
-    $id = $_GET['id'];
-    $action = $_GET['action'];
+if($_SERVER['REQUEST_METHOD']==='POST' && isset($_POST['id'], $_POST['action'])){
+    $id = (int)$_POST['id'];
+    $action = $_POST['action'];
 
     // Prevent self-suspend
     if($id == $_SESSION['admin_id']){

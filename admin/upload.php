@@ -261,6 +261,7 @@ function e($v) { return htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8'); }
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
             <form method="POST" enctype="multipart/form-data" id="uploadForm">
+<input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrfToken) ?>">
 
                 <?php if ($type === 'gallery'): ?>
                 <div class="mb-3">

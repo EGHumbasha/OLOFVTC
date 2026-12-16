@@ -3,11 +3,12 @@ session_start();
 require 'auth.php';
 
 // Check if file is provided
-if (!isset($_GET['file']) || empty($_GET['file'])) {
+if ($_SERVER['REQUEST_METHOD'] !== 'POST' || empty($_POST['file'])) {
+    http_response_code(405);
     die("No file specified.");
 }
 
-$file = basename($_GET['file']); // sanitize
+$file = basename($_POST['file']); // sanitize
 $path = __DIR__ . "/uploads/gallery/" . $file;
 
 if (file_exists($path)) {
