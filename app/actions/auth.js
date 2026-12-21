@@ -33,10 +33,15 @@ export async function login(_prev, fd) {
   }
 
   const ip = await clientIp();
-  const left = await lockSecondsLeft(ip);
-  if (left > 0) return { error: lockMessage(left), email };
-
-  const user = await one('SELECT * FROM admin_users WHERE email = $1', [email]);
+  let user;
+  try {
+    const left = await lockSecondsLeft(ip);
+    if (left > 0) return { error: lockMessage(left), email };
+    user = await one('SELECT * FROM admin_users WHERE email = $1', [email]);
+  } catch (err) {
+    console.error('Login database error:', err);
+    return { error: portal ? 'Login is not available right now. Please try again later.' : `The website cannot reach its database (${String(err.code || err.message).slice(0, 120)}). Reload this page for details.`, email };
+  }
   const ok = await checkPassword(user, password);
   if (ok && user.is_active) {
     await clearFailedLogins(ip);
